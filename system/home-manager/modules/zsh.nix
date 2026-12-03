@@ -115,6 +115,13 @@
       # Source custom functions
       . ~/.functions
 
+      # Keep Rex CLI on PATH after nix-darwin/home-manager PATH setup
+      if [ -n "$REX_BIN_DIR" ]; then
+        export PATH="$REX_BIN_DIR:$PATH"
+      elif [ -x "/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" ]; then
+        export PATH="$PATH:/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
+      fi
+
     '';
 
     history = {
