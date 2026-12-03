@@ -69,7 +69,6 @@
         min_time = 2500;
         min_time_to_notify = 60000;
         show_notifications = false;
-        style = "fg:base";
       };
     };
   };
