@@ -37,6 +37,21 @@
 
     lfs.enable = true;
 
+    includes = [
+      {
+        condition = "gitdir:~/Developer/pirical/";
+        contents = {
+          user = {
+            name = "Richard Banyi";
+            email = "richard.banyi@pirical.com";
+          };
+          core = {
+            sshCommand = "ssh -i ~/.ssh/id_ed25519_pirical -o IdentityAgent=none -o IdentitiesOnly=yes";
+          };
+        };
+      }
+    ];
+
     settings = {
       user = {
         name = "richban";
@@ -238,6 +253,16 @@
       pull.rebase = true;
       pull.ff = "only";
       url."ssh://git@github.com/".insteadOf = "https://github.com/";
+      url."git@github.com-pirical:pirical/".insteadOf = [
+        "git@github.com:pirical/"
+        "ssh://git@github.com/pirical/"
+        "https://github.com/pirical/"
+      ];
+      url."git@github.com-pirical:richard-banyi/".insteadOf = [
+        "git@github.com:richard-banyi/"
+        "ssh://git@github.com/richard-banyi/"
+        "https://github.com/richard-banyi/"
+      ];
 
       core = {
         pager = "delta";
@@ -264,27 +289,7 @@
 
       delta = {
         line-numbers = true;
-        features = "side-by-side line-numbers decorations";
-        # Muted Aura theme colors for better readability
-        plus-style = "syntax #4a9d7a";
-        minus-style = "syntax #c75757";
-        plus-emph-style = "syntax #4a9d7a bold";
-        minus-emph-style = "syntax #c75757 bold";
-        line-numbers-plus-style = "#4a9d7a";
-        line-numbers-minus-style = "#c75757";
-        line-numbers-zero-style = "#6d6d6d";
-        syntax-theme = "Monokai Extended";
-        file-style = "bold #a277ff";
-        file-decoration-style = "#ffca85";
-        hunk-header-style = "file line-number syntax";
-        hunk-header-decoration-style = "#ffca85 box";
-        true-color = "always";
-      };
-
-      "delta \"decorations\"" = {
-        commit-decoration-style = "bold #ffca85 box ul";
-        file-style = "bold #a277ff";
-        file-decoration-style = "#ffca85";
+        features = "side-by-side line-numbers";
       };
     }; # end settings
   };

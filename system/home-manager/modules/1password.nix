@@ -43,6 +43,15 @@ in {
   programs.ssh = {
     enable = true;
     extraConfig = "IdentityAgent ${sockPath}";
+    settings = {
+      "github.com-pirical" = {
+        HostName = "github.com";
+        User = "git";
+        IdentityFile = "${homePath}/.ssh/id_ed25519_pirical";
+        IdentityAgent = "none";
+        IdentitiesOnly = "yes";
+      };
+    };
   };
 
   xdg.configFile = {
